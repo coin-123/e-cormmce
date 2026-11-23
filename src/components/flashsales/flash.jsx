@@ -35,14 +35,14 @@ import { showToast } from "../../context/Toast.jsx";
 
 
 const products = [
-  { id: 1, name: "HV-G92 Gamepad", image: frame3, price: 120 },
-  { id: 2, name: "Wireless Keyboard", image: frame10, price: 1520 },
-  { id: 3, name: "Samsung Smart-Screen", image: frame11, price: 20520 },
-  { id: 4, name: "Comfort Chair", image: frame12, price: 220 },
-  { id: 5, name: "Echo-Speaker", image: frame13, price: 120 },
-  { id: 6, name: "Saint Jacket", image: frame4, price: 50 },
-  { id: 7, name: "Kid Electric Car", image: frame14, price: 1020 },
-  { id: 8, name: "Dry Dog Food", image: frame15, price: 520 },
+  { id: "flash-gamepad", name: "HV-G92 Gamepad", image: frame3, price: 120 },
+  { id: "flash-keyboard", name: "Wireless Keyboard", image: frame10, price: 1520 },
+  { id: "flash-smart-screen", name: "Samsung Smart-Screen", image: frame11, price: 20520 },
+  { id: "flash-chair", name: "Comfort Chair", image: frame12, price: 220 },
+  { id: "flash-speaker", name: "Echo-Speaker", image: frame13, price: 120 },
+  { id: "flash-jacket", name: "Saint Jacket", image: frame4, price: 50 },
+  { id: "flash-kid-car", name: "Kid Electric Car", image: frame14, price: 1020 },
+  { id: "flash-dog-food", name: "Dry Dog Food", image: frame15, price: 520 },
 ];
 
 export default function Flash() {

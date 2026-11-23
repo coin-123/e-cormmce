@@ -4,54 +4,38 @@ import { useAuth } from "./AuthContext";
 export const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
-
-  const { user } = useAuth(); 
+  const { user } = useAuth();
   const [cart, setCart] = useState([]);
+  const [loadedCartKey, setLoadedCartKey] = useState(null);
 
-   // compute localStorage key per user
-  const cartKey = user ? `cart_${user.email.toLowerCase()}` : "cart_guest";
+  const cartKey = user?.email ? `cart_${user.email.toLowerCase()}` : "cart_guest";
 
-
-  // load cart from localStorage
   useEffect(() => {
-    const savedCart = JSON.parse(localStorage.getItem("cart")) || [];
-    setCart(savedCart);
+    const savedCart = localStorage.getItem(cartKey);
+    setCart(savedCart ? JSON.parse(savedCart) : []);
+    setLoadedCartKey(cartKey);
   }, [cartKey]);
 
-  // save cart to localStorage when it changes
   useEffect(() => {
-    localStorage.setItem("cartKey", JSON.stringify(cart));
-  }, [cart, cartKey]);
+    if (loadedCartKey === cartKey) {
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+    }
+  }, [cart, cartKey, loadedCartKey]);
 
-  // add to cart
   const addToCart = (product) => {
-    let updatedCart = [...cart];
-    let existing = updatedCart.find((item) => item.id === product.id);
-
-    if (existing) {
-      existing.quantity += 1;
-    } else {
-      updatedCart.push({ ...product, quantity: 1 });
+    if (!product || product.id == null || !Number.isFinite(product.price) || product.price < 0) {
+      throw new Error("Cannot add an invalid product to the cart");
     }
 
-    setCart(updatedCart);
+    setCart((currentCart) => {
+      const existing = currentCart.find((item) => item.id === product.id);
+      return existing
+        ? currentCart.map((item) =>
+            item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+          )
+        : [...currentCart, { ...product, quantity: 1 }];
+    });
   };
-
-
-
-  //   const removeItem = (id) => setCart((c) => c.filter((i) => i.id !== id));
-  // const increaseQty = (id) =>
-  //   setCart((c) => c.map((i) => (i.id === id ? { ...i, quantity: i.quantity + 1 } : i)));
-  // const decreaseQty = (id) =>
-  //   setCart((c) =>
-  //     c
-  //       .map((i) => (i.id === id ? { ...i, quantity: Math.max(1, i.quantity - 1) } : i))
-  //       .filter((i) => i.quantity > 0)
-  //   );
-
-
-
-
 
   return (
     <CartContext.Provider value={{ cart, setCart, addToCart, user }}>

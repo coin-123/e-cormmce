@@ -21,11 +21,11 @@ import { showToast } from "../../context/Toast.jsx";
 
   // products Data
     const flashProducts = [
-    { id: 1, name: "Sweater", image: frame3, price: 320 },
-    { id: 2, name: "Lofers Bag", image: frame10, price: 300 },
-    { id: 3, name: "LG Speaker", image: frame11, price: 463 },
-    { id: 4, name: "Book Shelf", image: frame12, price: 500 },
-    { id: 5, name: "JBL Speaker", image: frame4, price: 230 },
+    { id: "best-selling-sweater", name: "Sweater", image: frame3, price: 320 },
+    { id: "best-selling-loafers-bag", name: "Lofers Bag", image: frame10, price: 300 },
+    { id: "best-selling-lg-speaker", name: "LG Speaker", image: frame11, price: 463 },
+    { id: "best-selling-book-shelf", name: "Book Shelf", image: frame12, price: 500 },
+    { id: "best-selling-jbl-speaker", name: "JBL Speaker", image: frame4, price: 230 },
   ];
 // Import  React components
 // import { , Slide } from '/react';
@@ -149,7 +149,7 @@ export default function Flash() {
             whileHover={{ scale: 1.2 }}
             whileTap={{ scale: 0.9 }}
            transition={{ type: "spring", stiffness: 600 }}
-           onClick={() => handleAddToWishlist(flashProducts)}
+           onClick={() => handleAddToWishlist(product)}
             className="cursor-pointer"
           />
         </div>
@@ -167,7 +167,7 @@ export default function Flash() {
       {/* Add to Cart */}
       <div className="w-full">
                 <button
-                  onClick={() => handleAddToCart(flashProducts)}
+                  onClick={() => handleAddToCart(product)}
                   className="w-full bg-black text-white py-2 text-sm font-medium hover:bg-gray-800 transition 
              block md:hidden group-hover:md:block"
                 >

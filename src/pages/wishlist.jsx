@@ -1,6 +1,7 @@
 import { useStore } from "../context/StoreContext.jsx";
 import Nav from '../components/header/navbarapp.jsx'
 import Footer from '../components/footer/footer.jsx'
+import { formatPrice } from "../utils/currency.js";
 
 const WishlistPage = () => {
   // event.preventDefualt();
@@ -24,7 +25,7 @@ const WishlistPage = () => {
         <img src={item.image} alt={item.name} className="h-12 w-12 object-contain" />
         <span>{item.name}</span>
       </div>
-      <span className="text-red-500 ">{item.price}</span>
+      <span className="text-red-500 ">{formatPrice(item.price)}</span>
 
             <button 
               onClick={() => removeFromWishlist(item.id)} 

@@ -1,28 +1,50 @@
 // context/StoreContext.jsx
-import React, { createContext, useState, useContext } from "react";
+import React, { createContext, useState, useContext, useEffect } from "react";
+import { useAuth } from "./AuthContext.jsx";
 
 const StoreContext = createContext();
 
 export const StoreProvider = ({ children }) => {
-  const [cart, setCart] = useState([]);
+  const { user } = useAuth();
   const [wishlist, setWishlist] = useState([]);
+  const [loadedWishlistKey, setLoadedWishlistKey] = useState(null);
 
-  // add item to wishlist
- const addToWishlist = (product) => {
-  // check if this product is already in wishlist
-  if (!wishlist.find((p) => p.id === product.id)) {
-    setWishlist([...wishlist, product]); // add it if not already present
-  }
-};
+  const wishlistKey = user?.email
+    ? `wishlist_${user.email.toLowerCase()}`
+    : "wishlist_guest";
 
+  useEffect(() => {
+    const savedWishlist = localStorage.getItem(wishlistKey);
+    setWishlist(savedWishlist ? JSON.parse(savedWishlist) : []);
+    setLoadedWishlistKey(wishlistKey);
+  }, [wishlistKey]);
 
-  // remove from wishlist
+  useEffect(() => {
+    if (loadedWishlistKey === wishlistKey) {
+      localStorage.setItem(wishlistKey, JSON.stringify(wishlist));
+    }
+  }, [wishlist, wishlistKey, loadedWishlistKey]);
+
+  const addToWishlist = (product) => {
+    if (!product || product.id == null) {
+      throw new Error("Cannot add an invalid product to the wishlist");
+    }
+
+    setWishlist((currentWishlist) =>
+      currentWishlist.some((item) => item.id === product.id)
+        ? currentWishlist
+        : [...currentWishlist, product]
+    );
+  };
+
   const removeFromWishlist = (id) => {
-    setWishlist(wishlist.filter((p) => p.id !== id));
+    setWishlist((currentWishlist) =>
+      currentWishlist.filter((product) => product.id !== id)
+    );
   };
 
   return (
-    <StoreContext.Provider value={{ cart, setCart, wishlist, addToWishlist, removeFromWishlist }}>
+    <StoreContext.Provider value={{ wishlist, addToWishlist, removeFromWishlist }}>
       {children}
     </StoreContext.Provider>
   );

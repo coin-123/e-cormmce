@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { CartContext } from "../context/CartContext"; // ✅ make sure path is correct
 import Nav from '../components/header/navbarapp.jsx'
 import Footer from "../components/footer/footer.jsx";
+import { formatPrice } from "../utils/currency.js";
 
 
 const Cart = () => {
@@ -59,7 +60,7 @@ const Cart = () => {
                 <div className="flex-1">
                   <p className="font-semibold">{item.name}</p>
                   <p className="text-sm text-gray-500">
-                    ${item.price} 
+                    {formatPrice(item.price)}
                   </p>
                 </div>
 
@@ -97,7 +98,7 @@ const Cart = () => {
             <h2 className="font-bold text-lg mb-4">Cart Total</h2>
             <div className="flex justify-between border-b py-2">
               <span>Sub-total</span>
-              <span>${subtotal}</span>
+              <span>{formatPrice(subtotal)}</span>
             </div>
             <div className="flex justify-between border-b py-2">
               <span>Shipping</span>
@@ -105,7 +106,7 @@ const Cart = () => {
             </div>
             <div className="flex justify-between border-b py-2 font-bold">
               <span>Total</span>
-              <span>${subtotal}</span>
+              <span>{formatPrice(subtotal)}</span>
             </div>
             <button className="w-full mt-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
               Proceed to Checkout

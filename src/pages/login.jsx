@@ -37,7 +37,7 @@ const Login = () => {
     e.preventDefault();
     setError(null);
     try {
-      await login({ email, password });
+      await login(email, password);
       navigate(from, { replace: true });
     } catch (err) {
       setError(err.message || "Login failed");

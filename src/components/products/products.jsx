@@ -17,6 +17,7 @@ import { useStore } from "../../context/StoreContext.jsx";
 import { useCart } from "./../../context/CartContext.jsx";
 import { useAuth } from "../../context/AuthContext";
 import { showToast } from "../../context/Toast.jsx";
+import { formatPrice } from "../../utils/currency.js";
 
 
 export default function Products() {
@@ -65,14 +66,14 @@ export default function Products() {
 
   // Put all products in an array
   const products = [
-    { id: 1, name: "Camera", image: frame13, price: "$320" },
-    { id: 2, name: "Kid Elec-Car", image: frame14, price: "$300" },
-    { id: 3, name: "Dog Food-Dry", image: frame15, price: "$463" },
-    { id: 4, name: "Boots", image: frame16, price: "$500" },
-    { id: 5, name: "Sport-Jacket", image: frame17, price: "$240" },
-    { id: 6, name: "USB Elec-Pad", image: frame18, price: "$230" },
-    { id: 7, name: "Laptop", image: frame19, price: "$220" },
-    { id: 8, name: "Cosmetics", image: frame20, price: "$210" },
+    { id: "catalog-camera", name: "Camera", image: frame13, price: 320 },
+    { id: "catalog-kid-car", name: "Kid Elec-Car", image: frame14, price: 300 },
+    { id: "catalog-dog-food", name: "Dog Food-Dry", image: frame15, price: 463 },
+    { id: "catalog-boots", name: "Boots", image: frame16, price: 500 },
+    { id: "catalog-sport-jacket", name: "Sport-Jacket", image: frame17, price: 240 },
+    { id: "catalog-usb-pad", name: "USB Elec-Pad", image: frame18, price: 230 },
+    { id: "catalog-laptop", name: "Laptop", image: frame19, price: 220 },
+    { id: "catalog-cosmetics", name: "Cosmetics", image: frame20, price: 210 },
   ];
 
   return (
@@ -135,7 +136,7 @@ export default function Products() {
               {/* Product details */}
               <div className="p-3 bg-white w-full text-center">
                 <p className="font-medium">{product.name}</p>
-                <p className="text-red-500">{product.price}</p>
+                <p className="text-red-500">{formatPrice(product.price)}</p>
 
                 {/* Ratings */}
                 <div className="flex justify-center gap-1 mt-2 text-lg">
