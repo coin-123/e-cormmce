@@ -5,19 +5,14 @@ import { motion } from "framer-motion";
 import frame5 from "../../assets/eye.png";
 import frame9 from "../../assets/Wishlist.png";
 import frame13 from "../../assets/cam.png";
-import frame14 from "../../assets/benz.png";
-import frame15 from "../../assets/dog.png";
-import frame16 from "../../assets/boot.png";
-import frame17 from "../../assets/jacket.png";
-import frame18 from "../../assets/usbpad.png";
-import frame19 from "../../assets/laptop.png";
-import frame20 from "../../assets/cusmetics.png";
+
 
 import { useStore } from "../../context/StoreContext.jsx";
 import { useCart } from "./../../context/CartContext.jsx";
 import { useAuth } from "../../context/AuthContext";
 import { showToast } from "../../context/Toast.jsx";
 import { formatPrice } from "../../utils/currency.js";
+import { getProducts } from "../../services/api.js";
 
 
 export default function Products() {
@@ -65,16 +60,27 @@ export default function Products() {
 
 
   // Put all products in an array
-  const products = [
-    { id: "catalog-camera", name: "Camera", image: frame13, price: 320 },
-    { id: "catalog-kid-car", name: "Kid Elec-Car", image: frame14, price: 300 },
-    { id: "catalog-dog-food", name: "Dog Food-Dry", image: frame15, price: 463 },
-    { id: "catalog-boots", name: "Boots", image: frame16, price: 500 },
-    { id: "catalog-sport-jacket", name: "Sport-Jacket", image: frame17, price: 240 },
-    { id: "catalog-usb-pad", name: "USB Elec-Pad", image: frame18, price: 230 },
-    { id: "catalog-laptop", name: "Laptop", image: frame19, price: 220 },
-    { id: "catalog-cosmetics", name: "Cosmetics", image: frame20, price: 210 },
-  ];
+
+  const [products, setProducts] = useState([]);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState("");
+
+useEffect(() => {
+  getProducts()
+    .then((items) => {
+      setProducts(
+        items.map((item) => ({
+          ...item,
+          price: item.price_cents / 100,
+          image: item.image_url || frame13,
+        }))
+      );
+    })
+    .catch((requestError) => setError(requestError.message))
+    .finally(() => setLoading(false));
+}, []);
+
+
 
   return (
     <motion.section
@@ -94,6 +100,14 @@ export default function Products() {
         </div>
 
         {/* Grid for products */}
+
+        {loading && <p role="status">Loading products...</p>}
+        {error && <p role="alert">{error}</p>}
+        {!loading && !error && products.length === 0 && (
+        <p>No products are available yet.</p>
+        )}
+
+
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {products.map((product) => (
             <div

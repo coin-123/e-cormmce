@@ -7,7 +7,8 @@ import Login from "./pages/login.jsx";
 import Contactus from './pages/contactus.jsx'
 // import Wishlist from './pages/wishlist.jsx'
 import WishlistPage from "./pages/wishlist.jsx";
-import Cart from './pages/cart.jsx/'
+import Cart from './pages/cart.jsx'
+import Checkout from "./pages/checkout.jsx";
 import NewArrival from "./pages/newArrival.jsx";
 import Account from "./pages/account.jsx";
 // import 'react-toastify/dist/ReactToastify.css';
@@ -28,6 +29,7 @@ function App() {
     <Route path="/contactus" element={<Contactus />} />
     <Route path="/wishlist" element={<WishlistPage/>} />
     <Route path="/cart" element={<Cart />} />
+    <Route path="/checkout" element={<Checkout />} />
     <Route path="/newArrival" element={<NewArrival />} />
     <Route path="/account" element={<Account />} />
 

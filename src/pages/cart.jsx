@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+import { Link } from "react-router-dom";
 import { CartContext } from "../context/CartContext"; // ✅ make sure path is correct
 import Nav from '../components/header/navbarapp.jsx'
 import Footer from "../components/footer/footer.jsx";
@@ -102,15 +103,18 @@ const Cart = () => {
             </div>
             <div className="flex justify-between border-b py-2">
               <span>Shipping</span>
-              <span className="text-green-600">Free</span>
+              <span className="text-gray-500">Calculated at checkout</span>
             </div>
             <div className="flex justify-between border-b py-2 font-bold">
-              <span>Total</span>
+              <span>Subtotal before shipping and taxes</span>
               <span>{formatPrice(subtotal)}</span>
             </div>
-            <button className="w-full mt-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+            <Link
+              to="/checkout"
+              className="block text-center w-full mt-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+            >
               Proceed to Checkout
-            </button>
+            </Link>
           </div>
         </>
       )}
