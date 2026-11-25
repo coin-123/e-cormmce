@@ -1,19 +1,21 @@
 
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
-import { Home } from "./pages/Home.jsx"
-import { About } from "./pages/About.jsx"; // ✅ curly braces
-import  Signup  from "./pages/signup.jsx"
-import Login from "./pages/login.jsx";
-import Contactus from './pages/contactus.jsx'
-// import Wishlist from './pages/wishlist.jsx'
-import WishlistPage from "./pages/wishlist.jsx";
-import Cart from './pages/cart.jsx'
-import Checkout from "./pages/checkout.jsx";
-import NewArrival from "./pages/newArrival.jsx";
-import Account from "./pages/account.jsx";
-// import 'react-toastify/dist/ReactToastify.css';
-// import { ToastProvider } from "./context/Toast";
 
+const Home = lazy(() =>
+  import("./pages/Home.jsx").then((module) => ({ default: module.Home }))
+);
+const About = lazy(() =>
+  import("./pages/About.jsx").then((module) => ({ default: module.About }))
+);
+const Signup = lazy(() => import("./pages/signup.jsx"));
+const Login = lazy(() => import("./pages/login.jsx"));
+const Contactus = lazy(() => import("./pages/contactus.jsx"));
+const WishlistPage = lazy(() => import("./pages/wishlist.jsx"));
+const Cart = lazy(() => import("./pages/cart.jsx"));
+const Checkout = lazy(() => import("./pages/checkout.jsx"));
+const NewArrival = lazy(() => import("./pages/newArrival.jsx"));
+const Account = lazy(() => import("./pages/account.jsx"));
 
 
 
@@ -21,24 +23,20 @@ function App() {
 
   return (
     <>
-    <Routes>
-    <Route path="/" element={<Home />} />
-    <Route path="/about" element={<About />} />
-    <Route path="/signup" element={<Signup />} />
-    <Route path="/login" element={<Login />} />
-    <Route path="/contactus" element={<Contactus />} />
-    <Route path="/wishlist" element={<WishlistPage/>} />
-    <Route path="/cart" element={<Cart />} />
-    <Route path="/checkout" element={<Checkout />} />
-    <Route path="/newArrival" element={<NewArrival />} />
-    <Route path="/account" element={<Account />} />
-
-
-
-
-
-
-    </Routes>
+    <Suspense fallback={<div role="status">Loading page...</div>}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/contactus" element={<Contactus />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/newArrival" element={<NewArrival />} />
+        <Route path="/account" element={<Account />} />
+      </Routes>
+    </Suspense>
  
     {/* <Signupnav /> */}
     </>
