@@ -94,7 +94,10 @@ useEffect(() => {
         {/* Heading */}
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold text-red-500">Our Products</h2>
-          <button className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-white hover:text-red-500 hover:border hover:border-red-500 transition">
+          <button
+            onClick={() => navigate("/products")}
+            className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-white hover:text-red-500 hover:border hover:border-red-500 transition"
+          >
             View All Products
           </button>
         </div>
@@ -109,8 +112,8 @@ useEffect(() => {
 
 
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {products.map((product) => (
-            <div
+        {products.slice(0, 3).map((product) => (
+              <div
               key={product.id}
               className="flex flex-col items-center justify-between bg-gray-200 rounded-lg overflow-hidden group"
             >

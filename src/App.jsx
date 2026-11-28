@@ -2,6 +2,10 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 
+import AdminRoute from "./admin/components/AdminRoute";
+import AdminLayout from "./admin/components/AdminLayout";
+import AdminDashboard from "./admin/pages/AdminDashboard";
+
 const Home = lazy(() =>
   import("./pages/Home.jsx").then((module) => ({ default: module.Home }))
 );
@@ -16,6 +20,8 @@ const Cart = lazy(() => import("./pages/cart.jsx"));
 const Checkout = lazy(() => import("./pages/checkout.jsx"));
 const NewArrival = lazy(() => import("./pages/newArrival.jsx"));
 const Account = lazy(() => import("./pages/account.jsx"));
+const AllProducts = lazy(() => import("./pages/AllProducts.jsx"));
+
 
 
 
@@ -26,6 +32,7 @@ function App() {
     <Suspense fallback={<div role="status">Loading page...</div>}>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/products" element={<AllProducts />} />
         <Route path="/about" element={<About />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
@@ -35,6 +42,12 @@ function App() {
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/newArrival" element={<NewArrival />} />
         <Route path="/account" element={<Account />} />
+        {/* Protected Admin Routes */}
+        <Route element={<AdminRoute />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+          </Route>
+        </Route>
       </Routes>
     </Suspense>
  

@@ -1,3 +1,4 @@
+
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
@@ -9,18 +10,19 @@ import { CartProvider } from "./context/CartContext.jsx";
 import { AuthProvider } from "./context/AuthContext";
 import { ToastProvider } from "./context/Toast.jsx";
 
-
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>
-        <AuthProvider>
-          <StoreProvider>
-            <CartProvider>
+      <AuthProvider>
+        <StoreProvider>
+          <CartProvider>
+            <>
               <App />
               <ToastProvider />
-            </CartProvider>
-          </StoreProvider>
-        </AuthProvider>
+            </>
+          </CartProvider>
+        </StoreProvider>
+      </AuthProvider>
     </BrowserRouter>
   </StrictMode>
 );

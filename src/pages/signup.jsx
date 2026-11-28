@@ -20,7 +20,6 @@ const signupLinks = [
 ];
 
 const icons = [
-  // { src: searchIcon, alt: "searchIcon" }
 ];
 
 const Signup = () => {
@@ -35,15 +34,7 @@ const Signup = () => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
 
-  // const handleSubmit = (e) => {
-  //   e.preventDefault();
-  //   try {
-  //     signup(email, password);
-  //     alert("Account created successfully!");
-  //   } catch (err) {
-  //     alert(err.message); // show "Account already exists"
-  //   }
-  // };
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();

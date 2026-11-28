@@ -5,7 +5,11 @@ import { useNavigate } from "react-router-dom";
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+const [user, setUser] = useState(() => {
+  const savedUser = localStorage.getItem("authUser");
+
+  return savedUser ? JSON.parse(savedUser) : null;
+});
     const navigate = useNavigate(); // Add this line
 
 
@@ -21,16 +25,29 @@ const signup = async (email, password, firstName = "", lastName = "") => {
   // Login
 const login = async (email, password) => {
   const loggedInUser = await loginUser({ email, password });
+
+  // Save user information
+  localStorage.setItem("authUser", JSON.stringify(loggedInUser));
+
+  // Save JWT token separately
+  localStorage.setItem("authToken", loggedInUser.token);
+
   setUser(loggedInUser);
+
+  return loggedInUser;
 };
 
 
 
   // Logout
-  const logout = () => {
-    setUser(null);
-    navigate("/login"); // Redirect to login page after logout
-  };
+const logout = () => {
+  localStorage.removeItem("authUser");
+  localStorage.removeItem("authToken");
+
+  setUser(null);
+
+  navigate("/login");
+};
 
 
   const updateProfile = (updatedUser, oldPassword,) => {
