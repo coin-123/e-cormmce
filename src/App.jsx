@@ -5,6 +5,7 @@ import { Routes, Route } from "react-router-dom";
 import AdminRoute from "./admin/components/AdminRoute";
 import AdminLayout from "./admin/components/AdminLayout";
 import AdminDashboard from "./admin/pages/AdminDashboard";
+import AdminProducts from "./admin/pages/AdminProducts";
 
 const Home = lazy(() =>
   import("./pages/Home.jsx").then((module) => ({ default: module.Home }))
@@ -46,6 +47,7 @@ function App() {
         <Route element={<AdminRoute />}>
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
+            <Route path="products" element={<AdminProducts />} />
           </Route>
         </Route>
       </Routes>

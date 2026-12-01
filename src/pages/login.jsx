@@ -79,7 +79,7 @@ const Login = () => {
             {error && <div className="mb-3 text-red-600">{error}</div>}
           </div>
 
-          <div className="flex items-center justify-cente bg-red-40 w-[57%]">
+          <div className="flex items-center justify-center bg-red-40 w-[57%]">
             <form
               onSubmit={handle}
               action=""
@@ -94,7 +94,7 @@ const Login = () => {
               <input
                 // type="text"
                 required
-                placeholder="Email or Phone Number"
+                placeholder="Email "
                 className="border-b border-gray-300 rounded pb-2 outline-0"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -119,9 +119,9 @@ const Login = () => {
                 </button>
                 
 
-                <Link to="/" className="text-[rgba(219,68,68,1)] text-[0.8rem]">
+                {/* <Link to="/" className="text-[rgba(219,68,68,1)] text-[0.8rem]">
                   Forget Password?
-                </Link>
+                </Link> */}
               </span>
               <div className="mt-3 flex text-gray-400 items-center justify-center text-sm gap-[0.3rem]">
                   Don't have an account?{" "}

@@ -243,4 +243,184 @@ router.put(
 );
 
 
+// DELETE: Remove a product
+router.delete("/:id", authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    // Validate product ID
+    if (!/^\d+$/.test(id) || Number(id) <= 0) {
+      return res.status(400).json({
+        error: "Invalid product ID.",
+      });
+    }
+
+    // Check whether the product exists
+    const existing = await pool.query(
+      "SELECT id, cloudinary_public_id FROM products WHERE id = $1",
+      [id]
+    );
+
+    if (existing.rows.length === 0) {
+      return res.status(404).json({
+        error: "Product not found.",
+      });
+    }
+
+    const publicId = existing.rows[0].cloudinary_public_id;
+
+    // Delete the product from PostgreSQL
+    await pool.query(
+      "DELETE FROM products WHERE id = $1",
+      [id]
+    );
+
+    // Delete its image from Cloudinary
+    if (publicId) {
+      try {
+        await cloudinary.uploader.destroy(publicId);
+      } catch (imageError) {
+        console.error("Cloudinary image deletion failed:", imageError.message);
+      }
+    }
+
+    return res.status(200).json({
+      message: "Product deleted successfully.",
+    });
+  } catch (error) {
+    // A product may be referenced by an existing order.
+    if (error.code === "23503") {
+      return res.status(409).json({
+        error: "This product is linked to existing records and cannot be deleted.",
+      });
+    }
+
+    console.error("Product deletion failed:", error.message);
+
+    return res.status(500).json({
+      error: "Unable to delete product.",
+    });
+  }
+});
+
+
+// ARCHIVE: Hide a product without deleting its order history
+router.patch(
+  "/:id/archive",
+  authenticateToken,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const { id } = req.params;
+
+      if (!/^\d+$/.test(id) || Number(id) <= 0) {
+        return res.status(400).json({
+          error: "Invalid product ID.",
+        });
+      }
+
+      const result = await pool.query(
+        `UPDATE products
+         SET is_active = FALSE,
+             updated_at = NOW()
+         WHERE id = $1
+         RETURNING id, name, is_active`,
+        [id]
+      );
+
+      if (result.rows.length === 0) {
+        return res.status(404).json({
+          error: "Product not found.",
+        });
+      }
+
+      return res.status(200).json({
+        message: "Product archived successfully.",
+        product: result.rows[0],
+      });
+    } catch (error) {
+      console.error("Product archive failed:", error.message);
+
+      return res.status(500).json({
+        error: "Unable to archive product.",
+      });
+    }
+  }
+);
+
+// RESTORE: Make an archived product available again
+router.patch(
+  "/:id/restore",
+  authenticateToken,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const { id } = req.params;
+
+      if (!/^\d+$/.test(id) || Number(id) <= 0) {
+        return res.status(400).json({
+          error: "Invalid product ID.",
+        });
+      }
+
+      const result = await pool.query(
+        `UPDATE products
+         SET is_active = TRUE,
+             updated_at = NOW()
+         WHERE id = $1
+         RETURNING id, name, is_active`,
+        [id]
+      );
+
+      if (result.rows.length === 0) {
+        return res.status(404).json({
+          error: "Product not found.",
+        });
+      }
+
+      return res.status(200).json({
+        message: "Product restored successfully.",
+        product: result.rows[0],
+      });
+    } catch (error) {
+      console.error("Product restore failed:", error.message);
+
+      return res.status(500).json({
+        error: "Unable to restore product.",
+      });
+    }
+  }
+);
+
+// ADMIN: Get all products, including archived products
+router.get("/admin", authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT
+        id,
+        name,
+        description,
+        price_cents,
+        currency,
+        image_url,
+        stock_quantity,
+        is_active,
+        created_at,
+        updated_at
+      FROM products
+      ORDER BY id DESC
+    `);
+
+    return res.status(200).json({
+      products: result.rows,
+    });
+  } catch (error) {
+    console.error("Admin products fetch failed:", error.message);
+
+    return res.status(500).json({
+      error: "Unable to fetch products.",
+    });
+  }
+});
+
 module.exports = router;

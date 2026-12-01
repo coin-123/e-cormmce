@@ -22,7 +22,7 @@ const allowedOrigins = [
 
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
-app.use("/api/upload", uploadRoutes);
+// app.use("/api/upload", uploadRoutes);
 app.use("/api/upload", authenticateToken, requireAdmin, uploadRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
@@ -30,6 +30,7 @@ app.use("/api/orders", orderRoutes);
 app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
+
 
 app.get("/api/health/database", async (req, res) => {
   try {
@@ -40,6 +41,7 @@ app.get("/api/health/database", async (req, res) => {
     res.status(503).json({ status: "error", database: "unavailable" });
   }
 });
+
 
 app.get("/api/products", async (req, res) => {
   try {
@@ -60,18 +62,21 @@ app.post("/api/auth/register", async (req, res) => {
   const { firstName, lastName, email, password } = req.body || {};
 
   if (
-    typeof firstName !== "string" ||
-    typeof lastName !== "string" ||
-    typeof email !== "string" ||
-    typeof password !== "string" ||
-    !firstName.trim() ||
-    !lastName.trim() ||
-    !email.trim() ||
-    password.length < 8
-  ) {
+  typeof firstName !== "string" ||
+  typeof lastName !== "string" ||
+  typeof email !== "string" ||
+  typeof password !== "string" ||
+  !firstName.trim() ||
+  !lastName.trim() ||
+  !email.trim() ||
+  password.length < 8 ||
+  !/[A-Z]/.test(password) ||
+  !/[a-z]/.test(password) ||
+  !/[0-9]/.test(password)
+) {
     return res.status(400).json({
-      error: "Enter your first name, last name, email, and a password of at least 8 characters.",
-    });
+  error: "Password must be at least 8 characters and contain an uppercase letter, a lowercase letter, and a number.",
+});
   }
 
   try {
