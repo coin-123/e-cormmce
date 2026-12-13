@@ -203,7 +203,7 @@ const handleSubmit = async (e) => {
     setForm(initialForm);
     setImage(null);
     setEditingProduct(null);
-    e.currentTarget.reset();
+    // e.currentTarget.reset();
     setShowForm(false);
 
   } catch (err) {
