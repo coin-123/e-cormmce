@@ -206,9 +206,12 @@ const handleSubmit = async (e) => {
     // e.currentTarget.reset();
     setShowForm(false);
 
-  } catch (err) {
-    setError(err.message || "Unable to save product.");
-  } finally {
+ } catch (err) {
+  console.log("PRODUCT UPDATE ERROR:", err);
+  console.log("ERROR MESSAGE:", err.message);
+
+  setError(err.message || "Unable to save product.");
+} finally {
     setSaving(false);
   }
 };
